@@ -1,0 +1,115 @@
+<main class="auth">
+  <section class="welcome">
+    <div class="between"><brand /><language-switch /></div>
+    <div class="auth-body">
+      <h1>{{ register ? t('Create your account') : t('Welcome back') }}</h1>
+      <p>
+        {{
+          register
+            ? t('Track your income, expenses and goals in one place.')
+            : t('Sign in to your Cashatk account.')
+        }}
+      </p>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @if (register) {
+          <label
+            >{{ t('Name')
+            }}<input
+              formControlName="name"
+              name="name"
+              autocomplete="name"
+              maxlength="64"
+              [placeholder]="t('Your name…')"
+          /></label>
+          @if (f.name.touched && f.name.invalid) {
+            <small class="error">{{ t('Enter your name.') }}</small>
+          }
+        }
+        <label
+          >{{ register ? t('Email address') : t('Email address or username')
+          }}<input
+            formControlName="email"
+            name="email"
+            dir="ltr"
+            [type]="register ? 'email' : 'text'"
+            autocomplete="username"
+            spellcheck="false"
+            placeholder="you@example.com"
+        /></label>
+        @if (f.email.touched && f.email.invalid) {
+          <small class="error">{{ t('Enter a valid email address.') }}</small>
+        }
+        <div class="password">
+          <label
+            >{{ t('Password')
+            }}<input
+              formControlName="password"
+              name="password"
+              [type]="show ? 'text' : 'password'"
+              [autocomplete]="register ? 'new-password' : 'current-password'"
+              [placeholder]="register ? t('At least 8 characters') : t('Password')"
+              maxlength="128"
+          /></label>
+          <button
+            type="button"
+            class="icon"
+            (click)="show = !show"
+            [attr.aria-label]="show ? t('Hide password') : t('Show password')"
+          >
+            <ico [name]="show ? 'eye-off' : 'eye'" />
+          </button>
+        </div>
+        @if (f.password.touched && f.password.invalid) {
+          <small class="error">{{
+            register ? t('Use at least 8 characters.') : t('Enter your password.')
+          }}</small>
+        }
+        @if (error()) {
+          <p role="alert" class="error">{{ t(error()) }}</p>
+        }
+        <button class="primary" [attr.aria-busy]="!!busy()" [disabled]="!!busy()">
+          {{ busy() ? t('Please wait…') : register ? t('Create account') : t('Sign in')
+          }}<ico name="arrow-right" />
+        </button>
+      </form>
+      <p class="center">
+        {{ register ? t('Already have an account?') : t('New to Cashatk?') }}
+        <a [routerLink]="register ? '/login' : '/register'">{{
+          register ? t('Sign in') : t('Create account')
+        }}</a>
+      </p>
+    </div>
+  </section>
+  <aside class="scenic" (pointermove)="move($event, card)" (pointerleave)="card.style.transform = ''">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="postcard" #card>
+      <pip-art [mood]="demoPercent >= 90 ? 'high' : demoPercent >= 30 ? 'steady' : 'low'" />
+      <div class="between">
+        <span class="avatar"><ico [name]="demoPercent === 100 ? 'trophy' : 'plane'" /></span>
+        <span>{{ t('Your savings goal') }}</span>
+      </div>
+      <h2>{{ demoPercent === 100 ? t('Goal reached!') : t('Summer trip') }}</h2>
+      <div class="between">
+        <span>{{ t('EGP') }} {{ money(demoPercent * 20000) }} {{ t('of 20,000') }}</span
+        ><strong>{{ demoPercent }}%</strong>
+      </div>
+      <input
+        #slider
+        class="demo-slider"
+        type="range"
+        min="0"
+        max="100"
+        [value]="demoPercent"
+        [attr.aria-label]="t('Sample savings progress')"
+        [attr.aria-valuetext]="demoPercent + ' ' + t('percent')"
+        (input)="tryGoal(slider.valueAsNumber)"
+        [style.--saved]="demoPercent + '%'"
+      />
+      <small>{{
+        demoPercent === 100
+          ? t('You’ve reached the sample target.')
+          : t('Move the slider to see Pip react.')
+      }}</small>
+    </div>
+  </aside>
+</main>
