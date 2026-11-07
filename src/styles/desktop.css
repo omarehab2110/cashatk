@@ -1,0 +1,433 @@
+a:hover,
+button:hover {
+  text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #197fb7;
+  outline-offset: 3px;
+}
+:is(.balance, .rail, .scenic) :focus-visible {
+  outline: 3px solid var(--glow);
+  outline-offset: 2px;
+}
+.primary {
+  box-shadow:
+    0 2px 3px #1623230d,
+    inset 0 1px 0 #ffffff35;
+}
+.primary,
+.outline {
+  min-height: 45px;
+}
+panel,
+.balance {
+  border-radius: 18px;
+  box-shadow:
+    0 3px 7px #12281c03,
+    0 1px 2px #12281c04;
+}
+.panel-title a {
+  min-height: 32px;
+}
+.panel-title a:hover,
+.text:hover,
+.auth a:hover {
+  text-decoration: underline;
+}
+h2 {
+  font-size: 19px;
+}
+.workspace header p {
+  font-size: 14px;
+}
+h1 {
+  font-size: 32px;
+}
+input:hover,
+select:hover {
+  border-color: var(--primary);
+}
+.rail {
+  background: var(--surface);
+  color: var(--ink);
+  border: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.rail brand {
+  color: var(--ink);
+}
+.rail .account {
+  margin-top: 0;
+  border-color: var(--line);
+  padding-top: 20px;
+}
+.rail .account small,
+.rail .account .icon,
+.rail > .icon {
+  color: var(--muted);
+}
+.rail .account .icon:hover,
+.rail > .icon:hover,
+.rail nav a:hover,
+.find:hover,
+.motion-switch:hover {
+  background: var(--surface-tint);
+  color: var(--ink);
+}
+.account .avatar {
+  background: var(--soft);
+  color: var(--deep);
+}
+nav {
+  margin-top: 24px;
+  gap: 6px;
+}
+nav a {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+nav a.active,
+.rail nav a.active:hover {
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 800;
+}
+nav a.active ico {
+  color: inherit;
+}
+.rail quick-search {
+  display: block;
+  margin-top: 35px;
+}
+.find {
+  border: 1px solid var(--line);
+  background: #ffffff0b;
+  display: flex;
+  justify-content: flex-start;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 0 12px;
+  width: 100%;
+  height: 42px;
+  color: var(--muted);
+  gap: 9px;
+}
+.find ico {
+  width: 17px;
+}
+kbd {
+  font:
+    600 11px 'Manrope Variable',
+    sans-serif;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: #ffffff0d;
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-inline-start: auto;
+}
+.rail .customize {
+  display: none;
+}
+scene-picker {
+  display: block;
+}
+.rail > scene-picker {
+  margin-top: auto;
+  padding: 40px 5px 16px;
+}
+.scene-title,
+.motion-switch {
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+.scene-title b {
+  font-weight: 600;
+  color: var(--glow);
+}
+.swatches {
+  display: flex;
+  gap: 9px;
+  margin: 12px 0;
+}
+.swatches button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 9px;
+  height: 46px;
+  isolation: isolate;
+}
+.swatches .landscape {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: -1;
+  border-radius: 8px;
+}
+.swatches button[aria-pressed='true'] {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+.swatches button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.swatches ico {
+  color: white;
+}
+.motion-switch {
+  width: 100%;
+  padding: 8px 0;
+  justify-content: flex-start;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.motion-switch ico {
+  width: 16px;
+}
+.motion-switch span {
+  margin-inline-start: auto;
+  background: #918f87;
+  width: 32px;
+  height: 19px;
+  border-radius: 16px;
+  padding: 3px;
+}
+.motion-switch span::before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 13px;
+  background: white;
+  border-radius: 50%;
+}
+.motion-switch[aria-checked='true'] span {
+  background: var(--glow);
+}
+.motion-switch[aria-checked='true'] span::before {
+  background: white;
+  transform: translateX(13px);
+}
+dialog scene-picker {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 18px;
+  border-radius: 13px;
+  margin-top: 16px;
+}
+dialog scene-picker .swatches button {
+  height: 64px;
+}
+dialog.command {
+  padding: 0;
+  width: min(590px, 94vw);
+  margin: clamp(20px, 12vh, 130px) auto auto;
+  border-radius: 17px;
+  max-height: 80dvh;
+}
+.command .search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.search-bar input {
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+  padding: 0 4px;
+  color: var(--ink);
+}
+.search-bar:focus-within {
+  box-shadow: inset 0 -2px var(--accent);
+}
+.choices {
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  padding: 8px;
+  overscroll-behavior: contain;
+}
+.choices button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  min-height: 46px;
+  text-align: start;
+}
+.choices button[aria-selected='true'] {
+  background: var(--soft);
+  color: var(--deep);
+}
+.choices button span {
+  overflow-wrap: anywhere;
+}
+.choices button > small {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.choices ico {
+  color: var(--primary);
+}
+.keys {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  background: var(--surface);
+  padding: 13px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+/* Light falls across the photograph, behind the actual plotted series. */
+.balance {
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px 28px 20px;
+  box-shadow: 0 5px 13px #12281c12;
+}
+.views {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+}
+.views button {
+  height: 29px;
+  font-size: 12px;
+  padding: 0 10px;
+  gap: 6px;
+  border-radius: 8px;
+}
+.views button:hover {
+  background: var(--soft);
+}
+.views button[aria-pressed='true'] {
+  color: var(--ink);
+  background: white;
+}
+.views ico {
+  width: 15px;
+  height: 15px;
+}
+.big {
+  margin-top: 5px;
+}
+.big span {
+  margin-inline-end: 3px;
+}
+.big span,
+.totals a {
+  color: var(--ink);
+}
+.big b {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 780;
+}
+.totals {
+  gap: 24px;
+  margin: 16px 0 13px;
+}
+.totals a {
+  font-size: 14px;
+}
+.totals b {
+  font-size: 15px;
+}
+.totals ico {
+  background: var(--primary);
+  width: 18px;
+  height: 18px;
+}
+.totals a + a ico {
+  background: var(--rust);
+}
+.totals a:hover {
+  text-decoration: underline;
+}
+.balance finance-chart {
+  flex-basis: 160px;
+}
+.breakdown .ring {
+  height: 188px;
+}
+.ring small {
+  font-weight: 600;
+  max-width: 115px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ring strong {
+  font-size: 24px;
+}
+.legend a {
+  font-size: 13px;
+  min-height: 31px;
+  padding: 2px 5px;
+  margin: 0 -5px;
+  gap: 8px;
+  border-radius: 7px;
+}
+.legend a.highlighted,
+.legend a:hover,
+.limit:hover,
+.history:hover,
+.transaction:hover {
+  background: var(--surface-tint);
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+}
+.limit b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.limit b ico {
+  color: var(--muted);
+  height: 16px;
+  width: 16px;
+}
+.limit .remainder {
+  background: var(--surface);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.limit .remainder.error {
+  background: #ffede9;
+}
+.limit mat-progress-bar {
+  margin-top: 10px;
+}
+mat-progress-bar.mat-mdc-progress-bar {
+  --mat-progress-bar-active-indicator-color: var(--accent);
+  --mat-progress-bar-active-indicator-height: 8px;
+  --mat-progress-bar-track-height: 8px;
+}
