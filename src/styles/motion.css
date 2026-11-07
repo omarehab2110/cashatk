@@ -1,0 +1,200 @@
+/* The page frame stays still while its contents change. */
+@keyframes enter-view {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes amount {
+  from {
+    opacity: 0.2;
+    transform: translateY(12%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.055);
+  }
+}
+@keyframes reveal-track {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes unveil {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes win {
+  0% {
+    transform: rotate(-8deg) scale(0.92);
+  }
+  55% {
+    transform: rotate(8deg) scale(1.15);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  cash-app:not(.still) {
+    transition: background-color 250ms ease;
+    .auth-body {
+      animation: enter-view 300ms var(--ease-out);
+    }
+    .scenic .sun {
+      animation: settle 1.4s var(--ease-out);
+    }
+    .postcard {
+      animation: unveil 500ms 100ms var(--ease-out) backwards;
+      transition: transform 250ms var(--ease-out);
+    }
+    .postcard .avatar:has(ico[name='trophy']) {
+      animation: win 500ms var(--ease-out);
+    }
+    .rail,
+    .balance {
+      transition: background-color 250ms ease;
+    }
+    .motion-switch span,
+    .motion-switch span::before,
+    .track i,
+    .swatches button,
+    .views button,
+    .transaction .avatar,
+    .legend i,
+    .icon ico,
+    .panel-title a ico,
+    .transaction > ico,
+    .primary ico,
+    .outline ico,
+    nav a ico,
+    .report-link ico {
+      transition:
+        transform 180ms var(--ease-out),
+        background-color 150ms ease,
+        color 150ms ease;
+    }
+    .goal.complete strong {
+      animation: win 500ms var(--ease-out);
+    }
+    .primary,
+    .outline,
+    .icon,
+    nav a,
+    .find,
+    .transaction,
+    .budget-row a {
+      transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        transform 150ms var(--ease-out);
+    }
+    .primary:active,
+    .outline:active,
+    .icon:active,
+    .find:active,
+    .swatches button:active,
+    nav a:active {
+      transform: scale(0.97);
+    }
+    .transaction:active {
+      transform: scale(0.99);
+    }
+    .big b {
+      animation: amount 250ms var(--ease-out);
+    }
+    .workspace > panel,
+    .goals,
+    .reports,
+    .workspace > .summary,
+    .dashboard > .recent,
+    .dashboard > .side-stack {
+      animation: enter-view 250ms var(--ease-out) backwards;
+    }
+    .dashboard > .recent {
+      animation-delay: 40ms;
+    }
+    .dashboard > .side-stack {
+      animation-delay: 65ms;
+    }
+    .limit mat-progress-bar,
+    .comparison,
+    .goal mat-progress-bar,
+    .budget-row mat-progress-bar {
+      animation: reveal-track 250ms var(--ease-out);
+    }
+    .toast {
+      transition:
+        opacity 250ms ease,
+        transform 400ms var(--ease-out);
+    }
+    dialog[open]:not(.command) {
+      animation: unveil 250ms var(--ease-out);
+    }
+    dialog[open]:not(.command)::backdrop {
+      animation: veil 200ms var(--ease-out);
+    }
+    .impact,
+    form .error,
+    .attention {
+      animation: enter-view 180ms var(--ease-out);
+    }
+  }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  cash-app:not(.still) {
+    .primary:hover:not(:disabled),
+    .outline:hover:not(:disabled),
+    .swatches button:hover {
+      transform: translateY(-2px);
+    }
+    .primary:hover:active,
+    .outline:hover:active,
+    .swatches button:hover:active {
+      transform: scale(0.97);
+    }
+    .primary:hover ico[name='plus'],
+    .outline:hover ico[name='plus'] {
+      transform: rotate(90deg);
+    }
+    .primary:hover ico[name='arrow-right'],
+    .panel-title a:hover ico,
+    .transaction:hover > ico,
+    .icon:hover ico[name='chevron-right'] {
+      transform: translateX(3px);
+    }
+    .icon:hover ico[name='chevron-left'] {
+      transform: translateX(-3px);
+    }
+    .report-link:hover ico {
+      transform: translate(2px, -2px);
+    }
+    .transaction:hover .avatar,
+    nav a:hover ico {
+      transform: scale(1.08) rotate(-5deg);
+    }
+    .legend a.highlighted i {
+      transform: scale(1.25);
+    }
+  }
+}
+cash-app.still *,
+cash-app.still *::before,
+cash-app.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+cash-app.still .postcard {
+  transform: none !important;
+}
