@@ -1,0 +1,182 @@
+@let r = report();
+<div class="dashboard">
+  <section class="balance" [attr.data-mood]="status().mood">
+    <div class="cash-heading">
+      <div class="cash-value">
+        <a class="report-link" routerLink="/reports"
+          >{{ t('Net cash flow') }} <ico name="arrow-up-right"
+        /></a>
+        <div class="big" aria-live="polite">
+          <span>{{ t('EGP') }}&ngsp;</span>
+          @for (net of [r.net]; track net) {
+            <b dir="ltr">{{ money(net) }}</b>
+          }
+        </div>
+        <button class="cash-badge" (click)="forecast.open()" aria-haspopup="dialog">
+          <ico [name]="status().icon" />{{ t(status().label) }}
+          @if (status().detail) {
+            · {{ t(status().detail) }}
+          }
+          <ico name="question" />
+        </button>
+      </div>
+      <button
+        class="pip-button"
+        (click)="forecast.open()"
+        aria-haspopup="dialog"
+        [attr.aria-label]="t('Preview spending with Pip')"
+        [title]="t('Try different spending levels with Pip')"
+      >
+        <pip-art [mood]="status().mood" />
+      </button>
+    </div>
+    <cash-preview #forecast [earned]="r.income" [spent]="r.spent" />
+    <div class="chart-toolbar">
+      <div class="totals">
+        <a routerLink="/income"
+          ><ico name="arrow-down-left" /> {{ t('Income') }} <b>{{ money(r.income) }}</b></a
+        >
+        <a routerLink="/expenses"
+          ><ico name="arrow-up-right" /> {{ t('Expenses') }} <b>{{ money(r.spent) }}</b></a
+        >
+      </div>
+      @if (r.transactions.length) {
+        <div class="views" role="group" [attr.aria-label]="t('Cash flow chart')">
+          <button
+            [attr.aria-pressed]="!bars()"
+            (click)="bars.set(false)"
+            [title]="t('Cumulative net cash flow')"
+          >
+            <ico name="chart-line" />{{ t('Running') }}
+          </button>
+          <button
+            [attr.aria-pressed]="bars()"
+            (click)="bars.set(true)"
+            [title]="t('Net change each day')"
+          >
+            <ico name="chart-column" />{{ t('Daily') }}
+          </button>
+        </div>
+      }
+    </div>
+    @if (r.transactions.length) {
+      <finance-chart [data]="r" [type]="bars() ? 'bar' : 'line'" />
+      <details class="sr-data">
+        <summary>
+          {{ bars() ? t('Daily change') : t('Running net cash flow') }} {{ t('in EGP') }}
+        </summary>
+        @for (value of r.series; track $index) {
+          <p>
+            {{ t('Day') }} {{ $index + 1 }} ·
+            {{ money(bars() ? value - (r.series[$index - 1] || 0) : value) }}
+          </p>
+        }
+      </details>
+    } @else {
+      <div class="start">
+        <p>{{ t('No entries this month. Start with your income.') }}</p>
+        <button class="outline" (click)="create.emit('income')">
+          <ico name="plus" />{{ t('Add income') }}
+        </button>
+      </div>
+    }
+  </section>
+  @if (r.limits.length && r.limits[0].left < 0) {
+    <a class="attention" routerLink="/budgets"
+      ><ico name="circle-alert" /><span
+        >{{ t(r.limits[0].name) }} {{ t('is EGP') }} {{ money(-r.limits[0].left) }}
+        {{ t('over budget') }}</span
+      ><ico name="chevron-right"
+    /></a>
+  }
+  <panel [title]="t('Spending breakdown')" class="breakdown">
+    @if (r.spent) {
+      <div class="distribution">
+        <div class="ring">
+          <finance-chart
+            #donut
+            [data]="r"
+            type="ring"
+            (category)="showExpenses($event)"
+            (highlight)="ringIndex.set($event)"
+          />
+          <div>
+            @if (selectedSlice(); as slice) {
+              <small>{{ t(slice.name) }}</small><strong>{{ money(slice.amount) }}</strong>
+              <small>{{ slice.amount / r.spent | percent: '1.0-1' }}</small>
+            } @else {
+              <small>{{ t('Total spent') }}</small><strong>{{ money(r.spent) }}</strong
+              ><small>{{ t('EGP') }}</small>
+            }
+          </div>
+        </div>
+        <div class="legend" role="group" [attr.aria-label]="t('Expenses by category in EGP')">
+          @for (c of r.breakdown; track c.name) {
+            <a
+              routerLink="/expenses"
+              [queryParams]="{ category: c.name }"
+              [class.highlighted]="ringIndex() === $index"
+              (mouseenter)="donut.focusSlice($index)"
+              (mouseleave)="donut.focusSlice(-1)"
+              (focus)="donut.focusSlice($index)"
+              (blur)="donut.focusSlice(-1)"
+              ><i [style.background]="c.color"></i><span [title]="t(c.name)">{{ t(c.name) }}</span
+              ><b>{{ money(c.amount) }}</b></a
+            >
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="empty">
+        <ico name="chart-pie" />{{ t('Record an expense to see spending by category.') }}
+      </div>
+    }
+  </panel>
+  <panel [title]="t('Recent transactions')" class="recent">
+    <a action routerLink="/expenses">{{ t('All expenses') }} <ico name="arrow-right" /></a>
+    @for (row of r.transactions.slice(0, 6); track row.id) {
+      <transaction-row [row]="row" (edit)="edit.emit($event)" />
+    } @empty {
+      <div class="empty">
+        <ico name="wallet-cards" />{{ t('Your income and expenses will appear here.') }}
+      </div>
+    }
+  </panel>
+  <div class="side-stack">
+    <panel [title]="t('Budget status')">
+      <a action routerLink="/budgets">{{ t('View all') }} <ico name="arrow-right" /></a>
+      @for (c of r.limits.slice(0, 3); track c.name) {
+        <a routerLink="/expenses" [queryParams]="{ category: c.name }" class="limit">
+          <div class="between">
+            <b><ico [name]="icon(c.name)" />{{ t(c.name) }}</b
+            ><span class="remainder" [class.error]="c.left < 0"
+              >{{ money(c.left < 0 ? -c.left : c.left) }} {{ c.left < 0 ? t('over') : t('left') }}</span
+            >
+          </div>
+          <mat-progress-bar
+            [attr.aria-label]="t(c.name) + ' ' + t('budget used')"
+            [value]="c.percent > 100 ? 100 : c.percent"
+            [class.over]="c.left < 0"
+            [class.near]="c.percent >= 85 && c.left >= 0"
+          />
+        </a>
+      } @empty {
+        <p>{{ t('Set a limit to track spending by category.') }}</p>
+        <button class="text" (click)="create.emit('budget')">{{ t('Create budget') }}</button>
+      }
+    </panel>
+    <panel [title]="t('Savings goals')"
+      ><a action routerLink="/goals">{{ t('View all') }} <ico name="arrow-right" /></a>
+      @for (g of r.goals.slice(0, 2); track g.goal.id) {
+        <a routerLink="/goals" class="limit"
+          ><div class="between">
+            <b>{{ store.displayName(g.goal.name) }}</b><span>{{ g.percent }}%</span>
+          </div>
+          <mat-progress-bar [attr.aria-label]="store.displayName(g.goal.name)" [value]="g.percent"
+        /></a>
+      } @empty {
+        <button class="text" (click)="create.emit('goal')">{{ t('Create your first goal') }}</button>
+      }
+    </panel>
+  </div>
+</div>
