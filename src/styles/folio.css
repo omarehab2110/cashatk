@@ -1,0 +1,194 @@
+cash-app {
+  display: block;
+  min-height: 100dvh;
+  --surface: #faf9f4;
+  --paper: #f0ede3;
+  --surface-tint: #efede4;
+  --ink: #242820;
+  --muted: #64635b;
+  --line: #d9d7cb;
+  --primary: #a83518;
+  --deep: #792b1a;
+  --soft: #f7dfcf;
+  --accent: #d05331;
+  --rail-color: var(--ink);
+  --glow: var(--primary);
+  --raised: var(--paper);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --display: 'Newsreader Variable', Georgia, serif;
+  background: var(--surface);
+  color: var(--ink);
+  accent-color: var(--primary);
+}
+cash-app[data-scene='sea'] {
+  --surface: #f7f9ff;
+  --paper: #e2ebfc;
+  --surface-tint: #eaf0fb;
+  --ink: #17243c;
+  --muted: #4e6178;
+  --line: #ccd5e4;
+  --primary: #2243ad;
+  --deep: #193685;
+  --soft: #dbe5fd;
+  --accent: #3153ce;
+}
+cash-app[data-scene='sunset'] {
+  --surface: #f8f9ef;
+  --paper: #e7ecd8;
+  --surface-tint: #edf1df;
+  --ink: #253325;
+  --muted: #586453;
+  --line: #cfd6c3;
+  --primary: #405c32;
+  --deep: #30472a;
+  --soft: #dce7c8;
+  --accent: #6d8647;
+}
+brand,
+.rail brand {
+  font: 600 36px/1 var(--display);
+  letter-spacing: -0.06em;
+  color: var(--ink);
+  padding: 0;
+}
+brand em {
+  color: var(--accent);
+}
+.rail {
+  border-inline-end: 1px solid var(--line);
+  background: var(--surface);
+}
+.rail brand {
+  padding-inline-start: 10px;
+}
+nav a,
+.find,
+.toolbar .month,
+.toolbar .ask,
+.primary,
+.outline,
+input,
+select,
+.transaction .avatar,
+.avatar {
+  border-radius: 6px;
+  box-shadow: none;
+}
+nav a {
+  font-weight: 550;
+}
+nav a.active,
+.rail nav a.active:hover {
+  font-weight: 700;
+}
+.rail .account {
+  padding-block-start: 18px;
+}
+.rail .account .avatar {
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.language {
+  font:
+    600 15px 'IBM Plex Sans Arabic',
+    'Manrope Variable',
+    sans-serif;
+  color: var(--primary);
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.language:hover {
+  background: var(--soft);
+}
+.rail language-switch {
+  margin: 0 5px 15px;
+}
+.rail .language {
+  width: 100%;
+}
+.rail > scene-picker {
+  padding-bottom: 10px;
+}
+.scene-title {
+  font-size: 13px;
+}
+.landscape {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #ede7d7 34%, #ce5434 34% 68%, #242820 68%);
+}
+.landscape.sea {
+  background: linear-gradient(125deg, #dde8ff 34%, #3153ce 34% 68%, #17243c 68%);
+}
+.landscape.sunset {
+  background: linear-gradient(125deg, #dee4cb 34%, #6d8647 34% 68%, #253325 68%);
+}
+.swatches button,
+.swatches .landscape {
+  border-radius: 4px;
+  height: 34px;
+}
+.workspace header {
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+  padding-block-end: 23px;
+  margin-bottom: 24px;
+}
+h1,
+.auth-body h1 {
+  font: 450 clamp(42px, 4vw, 68px)/1.04 var(--display);
+  letter-spacing: -0.052em;
+}
+h2,
+dialog h2,
+.panel-title h2 {
+  font: 500 clamp(23px, 1.9vw, 32px)/1.15 var(--display);
+  letter-spacing: -0.035em;
+}
+.workspace header p {
+  margin: 2px 0 0;
+}
+.primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+.primary:hover {
+  background: var(--primary);
+}
+.primary.danger {
+  background: var(--rust);
+}
+.toolbar .ask {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.toolbar .ask:hover {
+  background: var(--soft);
+  color: var(--deep);
+}
+panel,
+.balance,
+.summary > div {
+  box-shadow: none;
+  border-radius: 8px;
+}
+panel {
+  background: transparent;
+  border-color: var(--line);
+}
+.balance {
+  background: var(--paper);
+  color: var(--ink);
+  position: relative;
+}
+.balance .big {
+  font-size: clamp(46px, 5vw, 86px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.07em;
+  margin-top: 8px;
+}
