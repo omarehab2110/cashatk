@@ -1,0 +1,100 @@
+.ask {
+  height: 45px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--primary);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ask:hover,
+.suggestions button:hover {
+  background: var(--primary);
+  color: white;
+}
+dialog[open] {
+  margin: auto;
+  margin-inline-end: 2vw;
+  display: flex;
+  flex-direction: column;
+  height: min(800px, 94dvh);
+  gap: 14px;
+  padding: 20px;
+}
+.between {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.icon {
+  margin-inline-start: auto;
+}
+pip-art {
+  width: 62px;
+}
+.thread {
+  flex: 1;
+  overflow: auto;
+  min-height: 110px;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+p {
+  border-radius: 16px 16px 16px 3px;
+  background: var(--surface);
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  max-width: 95%;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  width: fit-content;
+}
+.sent {
+  margin-inline-start: auto;
+  background: var(--primary);
+  color: white;
+  border-radius: 16px 16px 3px 16px;
+}
+p small {
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--primary);
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.suggestions button {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 16px;
+  color: var(--primary);
+  background: var(--soft);
+  font-weight: 700;
+}
+form,
+label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+form button {
+  padding: 0;
+  width: 46px;
+  flex-shrink: 0;
+}
+label input {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 1190px) {
+  .ask span {
+    display: none;
+  }
+  .ask {
+    padding: 0;
+    width: 42px;
+  }
+}

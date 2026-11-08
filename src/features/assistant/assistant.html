@@ -1,0 +1,73 @@
+<button
+  class="ask"
+  [attr.aria-label]="t('Ask Pip')"
+  aria-haspopup="dialog"
+  (click)="chat.showModal(); field.focus()"
+>
+  <ico name="sparkles" /><span>{{ t('Ask Pip') }}</span>
+</button>
+<dialog #chat aria-labelledby="ask-title" (close)="cloud = false">
+  <div class="between">
+    <pip-art [mood]="mood" />
+    <div>
+      <h2 id="ask-title">{{ t('Ask Pip') }}</h2>
+      <small
+        >{{ store.month() + '-01' | date: 'MMMM yyyy' : undefined : lang() }}
+        {{ t('· Read only') }}</small
+      >
+    </div>
+    <button class="icon" [attr.aria-label]="t('Close assistant')" (click)="chat.close()">
+      <ico name="x" />
+    </button>
+  </div>
+  <div #thread class="thread" role="log" [attr.aria-label]="t('Conversation')">
+    <p>{{ t('Ask about this month’s spending, budgets or savings. Each question starts fresh.') }}</p>
+    @for (item of messages(); track $index) {
+      <p dir="auto" class="sent">{{ item.question }}</p>
+      @if (item.reply; as reply) {
+        <p>
+          <small>{{
+            reply.fallback ? t('DeepSeek unavailable · Local answer') : t(reply.source)
+          }}</small>{{ reply.answer }}
+        </p>
+      } @else {
+        <p>{{ t('Checking your figures…') }}</p>
+      }
+    }
+  </div>
+  <div class="suggestions">
+    @for (q of suggestions; track q) {
+      <button [disabled]="pending()" (click)="ask(t(q))">{{ t(q) }}</button>
+    }
+  </div>
+  @if (store.state()?.cloudAvailable) {
+    <label><input type="checkbox" [(ngModel)]="cloud" />{{ t('Use DeepSeek Flash') }}</label>
+    <small>{{
+      cloud
+        ? t(
+            'Sends your question, monthly totals, category and goal names and amounts, and previous totals to DeepSeek. Verify AI answers.'
+          )
+        : t('Local answers only. No data sent to DeepSeek.')
+    }}</small>
+  } @else {
+    <small>{{ t('Local answers · DeepSeek is not configured.') }}</small>
+  }
+  <form (ngSubmit)="ask(question)">
+    <input
+      #field
+      name="question"
+      [attr.aria-label]="t('Your question')"
+      [placeholder]="t('Ask about your month…')"
+      [(ngModel)]="question"
+      maxlength="300"
+    />
+    <button
+      class="primary"
+      [attr.aria-busy]="pending()"
+      [attr.aria-label]="t('Send question')"
+      [disabled]="pending() || !question.trim()"
+    >
+      <ico name="arrow-up" />
+    </button>
+  </form>
+</dialog>
