@@ -1,0 +1,72 @@
+@let r = report();
+<div class="reports">
+  <panel [title]="t('Income vs. expenses')">
+    <div class="summary">
+      <div>
+        {{ t('Income') }}<strong>{{ money(r.income) }}</strong>
+      </div>
+      <div>
+        {{ t('Expenses') }}<strong>{{ money(r.spent) }}</strong>
+      </div>
+      <div>
+        {{ t('Net cash flow') }}<strong dir="ltr" [class.error]="r.net < 0">{{ money(r.net) }}</strong>
+      </div>
+    </div>
+    @if (r.income || r.spent) {
+      <div class="comparison">
+        <div [style.width.%]="(r.income * 100) / (r.income + r.spent)"></div>
+      </div>
+      <small>{{ t('Income (green) and expenses (orange) as shares of total activity') }}</small>
+    }
+  </panel>
+  <panel [title]="t('Budget variance')">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ t('Category') }}</th>
+          <th>{{ t('Limit') }}</th>
+          <th>{{ t('Spent') }}</th>
+          <th>{{ t('Left / over') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of r.categories; track c.name) {
+          <tr>
+            <th>{{ t(c.name) }}</th>
+            <td>{{ c.limit ? money(c.limit) : t('No limit') }}</td>
+            <td>{{ money(c.amount) }}</td>
+            <td [class.error]="c.left < 0 && c.limit">
+              {{
+                !c.limit
+                  ? '—'
+                  : c.left < 0
+                    ? money(-c.left) + ' ' + t('over')
+                    : money(c.left) + ' ' + t('left')
+              }}
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4">{{ t('No budgets or spending this month.') }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </panel>
+  <panel [title]="t('Savings progress')"
+    ><p>{{ t('Total saved through this month · EGP') }} {{ money(goalTotal()) }}</p>
+    @for (g of r.goals; track g.goal.id) {
+      <div class="limit">
+        <div class="between">
+          <b>{{ store.displayName(g.goal.name) }}</b><span>{{ g.percent }}%</span>
+        </div>
+        <mat-progress-bar [attr.aria-label]="store.displayName(g.goal.name)" [value]="g.percent" /><small
+          >{{ money(g.saved) }} {{ t('of') }} {{ money(g.goal.amount) }} · {{ money(g.added) }}
+          {{ t('added this month') }}</small
+        >
+      </div>
+    } @empty {
+      <a routerLink="/goals">{{ t('Set a savings goal') }}</a>
+    }
+  </panel>
+</div>
