@@ -1,0 +1,188 @@
+<dialog #modal aria-labelledby="dialog-title" (cancel)="$event.preventDefault(); close()">
+  <div class="between">
+    <h2 id="dialog-title">
+      {{
+        confirm === 'delete'
+          ? t('Delete ' + entry.kind) + (lang() === 'ar' ? '؟' : '?')
+          : confirm
+            ? t('Discard changes?')
+            : t(title)
+      }}
+    </h2>
+    <button class="icon" [attr.aria-label]="t('Close dialog')" (click)="close()">
+      <ico name="x" />
+    </button>
+  </div>
+  <form [formGroup]="form" (input)="error.set('')" (ngSubmit)="save()" novalidate>
+    @if (confirm) {
+      <p>
+        {{
+          confirm === 'discard'
+            ? t('Your unsaved changes will be lost.')
+            : lang() === 'ar'
+              ? 'سيُحذف «' + store.entryLabel(entry) + '» نهائيًا.'
+              : '“' + store.entryLabel(entry) + '” will be permanently deleted.'
+        }}
+        @if (confirm === 'delete' && entry.kind === 'goal') {
+          {{ t('All its contributions will also be deleted.') }}
+        }
+      </p>
+    } @else {
+      @if (entry.kind === 'contribution') {
+        <p>
+          {{ t('For') }} <b>{{ store.displayName(goalName) }}</b>{{
+            t('. Contributions only update your goal progress.')
+          }}
+        </p>
+      }
+      @if (entry.kind === 'income' || entry.kind === 'goal') {
+        <label>
+          {{ entry.kind === 'income' ? t('Income source') : t('Goal name') }}
+          <input
+            name="name"
+            autocomplete="off"
+            formControlName="name"
+            maxlength="48"
+            [placeholder]="entry.kind === 'income' ? t('e.g. Part-time work…') : t('e.g. Summer trip…')"
+          />
+        </label>
+        @if (f.name.invalid && f.name.touched) {
+          <small class="error">{{ t('Enter a name.') }}</small>
+        }
+      }
+      <label
+        >{{
+          entry.kind === 'budget'
+            ? t('Monthly limit')
+            : entry.kind === 'goal'
+              ? t('Target amount')
+              : t('Amount')
+        }}
+        {{ t('(EGP)') }}
+        <input
+          formControlName="amount"
+          name="amount"
+          autocomplete="off"
+          dir="ltr"
+          inputmode="decimal"
+          placeholder="0.00"
+      /></label>
+      @if (f.amount.invalid && f.amount.touched) {
+        <small class="error">{{ t('Enter 0.01 to 99,999,999.99 with up to 2 decimals.') }}</small>
+      }
+      @if (entry.kind === 'expense') {
+        <label>
+          {{ t('Description (optional)') }}
+          <input
+            name="name"
+            autocomplete="off"
+            formControlName="name"
+            maxlength="48"
+            [placeholder]="t('e.g. Groceries…')"
+          />
+        </label>
+      }
+      @if (f.category.enabled) {
+        <label
+          >{{ t('Category')
+          }}<select name="category" formControlName="category" (change)="changeCategory()">
+            <option value="" disabled>{{ t('Choose a category…') }}</option>
+            @for (c of categories; track c) {
+              <option [value]="c">{{ t(c) }}</option>
+            }
+            <option value="__new__">{{ t('+ New category') }}</option>
+          </select></label
+        >
+        @if (f.category.invalid && f.category.touched) {
+          <small class="error">{{ t('Choose a category.') }}</small>
+        }
+        @if (f.custom.enabled) {
+          <label
+            >{{ t('New category')
+            }}<input formControlName="custom" name="custom" maxlength="32" autocomplete="off"
+          /></label>
+          @if (f.custom.invalid && f.custom.touched) {
+            <small class="error">{{ t('Enter a category name.') }}</small>
+          }
+        }
+      }
+      @if (entry.kind === 'budget') {
+        <p>{{ t('Budget month ·') }} {{ f.day.value | date: 'MMMM yyyy' : undefined : lang() }}</p>
+      } @else {
+        <label
+          >{{ entry.kind === 'goal' ? t('Start date') : t('Date')
+          }}<input type="date" name="day" formControlName="day" min="1900-01-01" max="2099-12-31"
+        /></label>
+        @if (f.day.invalid && f.day.touched) {
+          <small class="error">{{ t('Choose a date between 1900 and 2099.') }}</small>
+        }
+        @if (
+          f.day.valid &&
+          f.day.value.slice(0, 7) !== store.month() &&
+          (!entry.id ||
+            !['goal', 'contribution'].includes(entry.kind) ||
+            f.day.value.slice(0, 7) > store.month())
+        ) {
+          <small>{{ t('Saving will open the month of this entry.') }}</small>
+        }
+      }
+      @if (impact; as preview) {
+        <div class="impact" [class.excess]="preview.left < 0" role="status">
+          <div class="between">
+            <span>{{ preview.label }}</span>
+            <b
+              >{{ t('EGP') }} {{ money(preview.left < 0 ? -preview.left : preview.left) }}
+              {{ preview.left < 0 ? t('over') : t('left') }}</b
+            >
+          </div>
+          <div class="track">
+            <i
+              [style.transform]="
+                'scaleX(' + (preview.left < 0 ? 1 : 1 - preview.left / preview.limit) + ')'
+              "
+            ></i>
+          </div>
+          @if (preview.left < 0 && preview.goal) {
+            <small>{{ t('Reduce the amount to stay within the target.') }}</small>
+          }
+        </div>
+      }
+      @if (entry.kind === 'expense') {
+        <div>
+          <mat-checkbox formControlName="recurring">{{ t('Recurring expense') }}</mat-checkbox>
+          <small>{{ t('Marks this payment as recurring. Add each occurrence manually.') }}</small>
+        </div>
+      }
+    }
+    @if (error()) {
+      <p role="alert" class="error">{{ t(error()) }}</p>
+    }
+    <div class="foot">
+      @if (entry.id && !confirm) {
+        <button
+          class="icon error"
+          type="button"
+          [attr.aria-label]="t('Delete entry')"
+          (click)="confirm = 'delete'"
+          [disabled]="busy()"
+        >
+          <ico name="trash-2" />
+        </button>
+      }
+      <button class="outline" type="button" (click)="close()" [disabled]="busy()">
+        {{ confirm ? t('Go back') : t('Cancel') }}
+      </button>
+      <button class="primary" [attr.aria-busy]="busy()" [class.danger]="confirm" [disabled]="busy()">
+        {{
+          busy()
+            ? t('Saving…')
+            : confirm === 'delete'
+              ? t('Delete')
+              : confirm
+                ? t('Discard')
+                : t('Save ' + entry.kind)
+        }}
+      </button>
+    </div>
+  </form>
+</dialog>
