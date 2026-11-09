@@ -1,0 +1,369 @@
+@let r = report();
+<a class="skip" href="#content" (click)="$event.preventDefault(); main.focus()">{{
+  t('Skip to content')
+}}</a>
+<aside class="rail">
+  <brand />
+  <quick-search [pages]="pages" (create)="add($event)" />
+  <button
+    class="customize icon"
+    [attr.aria-label]="t('Customize workspace')"
+    (click)="customize.showModal()"
+  >
+    <ico name="image" />
+  </button>
+  <nav [attr.aria-label]="t('Main navigation')">
+    @for (item of pages; track item.path) {
+      <a [routerLink]="'/' + item.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+        ><ico [name]="item.icon" />{{ t(item.name) }}</a
+      >
+    }
+  </nav>
+  <scene-picker />
+  <language-switch />
+  <div class="account">
+    <span class="avatar">{{ initials }}</span><span class="description"
+      ><b>{{ user.email ? user.name : t(user.name) }}</b
+      ><small>{{ user.email || t('Preview account') }}</small></span
+    >
+    <button class="icon" [attr.aria-label]="t('Sign out')" (click)="logoutDialog.showModal()">
+      <ico name="log-out" />
+    </button>
+  </div>
+</aside>
+<main #main id="content" class="workspace" tabindex="-1">
+  <header>
+    <div class="page-title">
+      <h1>{{ t(page.name) }}</h1>
+      @if (path === 'dashboard') {
+        <p>
+          {{ t('Welcome back,') }}
+          {{ user.email ? user.name.split(' ')[0] : t(user.name.split(' ')[0]) }}
+        </p>
+      } @else {
+        <p>{{ t('All amounts in EGP') }}</p>
+      }
+    </div>
+    <div class="toolbar">
+      @for (activeMonth of [month()]; track activeMonth) {
+        <cash-assistant />
+      }
+      <div class="month">
+        <button
+          class="icon"
+          [attr.aria-label]="t('Previous month')"
+          [disabled]="month() === '1900-01'"
+          (click)="step(-1)"
+        >
+          <ico name="chevron-left" />
+        </button>
+        <button (click)="openPicker()">
+          <ico name="calendar-days" />{{ month() + '-01' | date: 'MMMM yyyy' : undefined : lang() }}
+        </button>
+        <button
+          class="icon"
+          [attr.aria-label]="t('Next month')"
+          [disabled]="month() === '2099-12'"
+          (click)="step(1)"
+        >
+          <ico name="chevron-right" />
+        </button>
+      </div>
+      @if (path === 'reports') {
+        <button class="primary" (click)="print()"><ico name="download" />{{ t('Print / PDF') }}</button>
+      } @else {
+        <button class="primary" (click)="add()">
+          <ico name="plus" />{{ t((kind === 'goal' || kind === 'budget' ? 'Create ' : 'Add ') + kind) }}
+        </button>
+      }
+    </div>
+  </header>
+  @switch (path) {
+    @case ('dashboard') {
+      <cash-dashboard (create)="add($event)" (edit)="edit($event)" />
+    }
+    @case ('expenses') {
+      <ng-container *ngTemplateOutlet="ledger" />
+    }
+    @case ('income') {
+      <ng-container *ngTemplateOutlet="ledger" />
+    }
+    @case ('budgets') {
+      <div class="summary">
+        <div>
+          {{ t('Income') }}<strong>{{ money(r.income) }}</strong>
+        </div>
+        <div>
+          {{ t('Planned limits') }}<strong>{{ money(r.budgeted) }}</strong>
+        </div>
+        <div>
+          {{ t('Actual spending') }}<strong>{{ money(r.spent) }}</strong>
+        </div>
+      </div>
+      @if (r.budgeted > r.income) {
+        <p class="warning">
+          {{ t('Your limits exceed income by EGP') }} {{ money(r.budgeted - r.income) }}.
+        </p>
+      }
+      <panel [title]="t('Category limits')">
+        @for (c of r.categories; track c.name) {
+          <div class="budget-row">
+            <span class="avatar" [attr.data-group]="c.name | lowercase"
+              ><ico [name]="icon(c.name)"
+            /></span>
+            <div class="grow">
+              <div class="between">
+                <a routerLink="/expenses" [queryParams]="{ category: c.name }">{{ t(c.name) }}</a>
+                @if (c.limit) {
+                  <b [class.error]="c.left < 0"
+                    >{{ money(c.left < 0 ? -c.left : c.left) }}
+                    {{ c.left < 0 ? t('over') : t('left') }}</b
+                  >
+                } @else {
+                  <span>{{ t('No limit') }}</span>
+                }
+              </div>
+              @if (c.limit) {
+                <mat-progress-bar
+                  [attr.aria-label]="t(c.name) + ' ' + t('budget used')"
+                  [value]="c.percent > 100 ? 100 : c.percent"
+                  [class.over]="c.left < 0"
+                  [class.near]="c.percent >= 85 && c.left >= 0"
+                />
+              }
+              <small
+                >{{ money(c.amount) }} {{ t('spent') }}
+                @if (c.limit) {
+                  {{ t('of') }} {{ money(c.limit) }}
+                }
+              </small>
+            </div>
+            @if (c.budget) {
+              <button
+                class="icon"
+                [attr.aria-label]="t('Edit') + ' ' + t(c.name) + ' ' + t('budget')"
+                (click)="edit(c.budget)"
+              >
+                <ico name="pencil" />
+              </button>
+            } @else {
+              <button
+                class="icon"
+                [attr.aria-label]="t('Set') + ' ' + t(c.name) + ' ' + t('limit')"
+                (click)="add('budget', c.name)"
+              >
+                <ico name="plus" />
+              </button>
+            }
+          </div>
+        } @empty {
+          <div class="empty">
+            <ico name="wallet" />{{ t('No budgets or spending this month.')
+            }}<button class="outline" (click)="add()">
+              {{ t('Create a budget') }}
+            </button>
+          </div>
+        }
+      </panel>
+    }
+    @case ('goals') {
+      <p>
+        {{ t('Progress through') }} {{ month() + '-01' | date: 'MMMM yyyy' : undefined : lang()
+        }}{{ t('. Contributions are separate from expenses.') }}
+      </p>
+      <div class="goals">
+        @for (g of r.goals; track g.goal.id) {
+          <panel
+            [title]="store.displayName(g.goal.name)"
+            class="goal"
+            [class.complete]="g.percent === 100"
+          >
+            <button
+              action
+              class="icon"
+              [attr.aria-label]="t('Edit') + ' ' + store.displayName(g.goal.name)"
+              (click)="edit(g.goal)"
+            >
+              <ico name="pencil" />
+            </button>
+            <div class="between">
+              <b>{{ money(g.saved) }} {{ t('of') }} {{ money(g.goal.amount) }}</b
+              ><strong>{{ g.percent }}%</strong>
+            </div>
+            <mat-progress-bar [attr.aria-label]="store.displayName(g.goal.name)" [value]="g.percent" />
+            <p>
+              {{
+                g.percent === 100
+                  ? t('Goal reached')
+                  : money(g.goal.amount - g.saved) + ' ' + t('EGP to go')
+              }}
+            </p>
+            @if (g.percent < 100) {
+              <button class="outline" (click)="add('contribution', '', g.goal.id)">
+                <ico name="plus" />{{ t('Add contribution') }}
+              </button>
+            }
+            @if (g.history.length) {
+              <details>
+                <summary>{{ t('Contributions (') }}{{ g.history.length }})</summary>
+                @for (h of g.history; track h.id) {
+                  <button class="history" (click)="edit(h)">
+                    {{ h.day | date: 'mediumDate' : undefined : lang() }}
+                    <b>{{ money(h.amount) }}</b><ico name="pencil" />
+                  </button>
+                }
+              </details>
+            }
+          </panel>
+        } @empty {
+          <panel [title]="t('Your first goal')"
+            ><p>{{ t('Choose something to save for and set a target amount.') }}</p>
+            <button class="outline" (click)="add()">{{ t('Create a goal') }}</button></panel
+          >
+        }
+      </div>
+    }
+    @case ('reports') {
+      <cash-reports />
+    }
+  }
+</main>
+<ng-template #ledger>
+  <panel class="ledger" [title]="path === 'income' ? t('Income sources') : t('Expense history')">
+    <b action>{{ t('EGP') + ' ' + money(sum(rows)) }}</b>
+    <div class="filters">
+      <input
+        type="search"
+        [attr.aria-label]="t('Search transactions')"
+        [placeholder]="t('Search transactions…')"
+        [ngModel]="q"
+        (ngModelChange)="filter('q', $event)"
+      />
+      <select
+        [attr.aria-label]="t('Filter by category')"
+        [ngModel]="category || ''"
+        (ngModelChange)="filter('category', $event)"
+      >
+        <option value="">{{ t('All categories') }}</option>
+        @for (c of options; track c) {
+          <option [value]="c">{{ t(c) }}</option>
+        }
+      </select>
+      @if (path === 'expenses') {
+        <label class="inline"
+          ><input
+            type="checkbox"
+            [ngModel]="type === 'recurring'"
+            (ngModelChange)="filter('type', $event ? 'recurring' : '')"
+          />{{ t('Recurring only') }}</label
+        >
+      }
+      @if (q || category || type || sort) {
+        <a class="clear" [routerLink]="'/' + path">{{ t('Reset filters') }}</a>
+      }
+    </div>
+    @if (rows.length) {
+      <div class="columns">
+        <span>{{ path === 'income' ? t('Source') : t('Description') }}</span><span>{{
+          t('Category')
+        }}</span>
+        <button
+          (click)="sortBy('day')"
+          [attr.aria-label]="
+            !sort || sort === 'day-desc' ? t('Date, sort oldest first') : t('Date, sort newest first')
+          "
+        >
+          {{ t('Date') }}<ico [name]="sortIcon('day')" />
+        </button>
+        <button
+          (click)="sortBy('amount')"
+          [attr.aria-label]="
+            sort === 'amount-desc'
+              ? t('Amount (EGP), sort lowest first')
+              : t('Amount (EGP), sort highest first')
+          "
+        >
+          {{ t('Amount (EGP)') }}<ico [name]="sortIcon('amount')" />
+        </button>
+      </div>
+    }
+    @for (row of rows; track row.id) {
+      <transaction-row [row]="row" (edit)="edit($event)" />
+    } @empty {
+      <div class="empty">
+        <ico name="search" />{{ t('No matching entries for this month.') }}
+        @if (!q && !category && !type) {
+          <button class="outline" (click)="add()">{{ t('Add ' + kind) }}</button>
+        }
+      </div>
+    }
+  </panel></ng-template
+>
+<dialog #customize [attr.aria-label]="t('Customize workspace')">
+  <div class="between">
+    <h2>{{ t('Appearance') }}</h2>
+    <button class="icon" [attr.aria-label]="t('Close appearance')" (click)="customize.close()">
+      <ico name="x" />
+    </button>
+  </div>
+  <scene-picker />
+</dialog>
+<dialog #picker [attr.aria-label]="t('Choose month')" class="picker">
+  <div class="between">
+    <button
+      class="icon"
+      [attr.aria-label]="t('Previous year')"
+      [disabled]="year === 1900"
+      (click)="year = year - 1"
+    >
+      <ico name="chevron-left" /></button
+    ><b>{{ year }}</b
+    ><button
+      class="icon"
+      [attr.aria-label]="t('Next year')"
+      [disabled]="year === 2099"
+      (click)="year = year + 1"
+    >
+      <ico name="chevron-right" />
+    </button>
+  </div>
+  <div class="months">
+    @for (m of months; track m) {
+      <button [class.active]="year + '-' + m === month()" (click)="select(year + '-' + m)">
+        {{ year + '-' + m + '-01' | date: 'MMM' : undefined : lang() }}
+      </button>
+    }
+  </div>
+  <div class="between">
+    <button class="text" (click)="select(current())">{{ t('This month') }}</button><button
+      class="outline"
+      (click)="picker.close()"
+    >
+      {{ t('Cancel') }}
+    </button>
+  </div>
+</dialog>
+<dialog #logoutDialog [attr.aria-label]="t('Sign out')">
+  <h2>{{ t('Sign out?') }}</h2>
+  <p>
+    {{
+      user.email
+        ? t('Your changes are saved.')
+        : t('This will delete your sample data and preview changes.')
+    }}
+  </p>
+  @if (logoutError()) {
+    <p role="alert" class="error">{{ t(logoutError()) }}</p>
+  }
+  <div class="foot">
+    <button class="outline" (click)="logoutDialog.close()">{{ t('Cancel') }}</button><button
+      class="primary"
+      (click)="logout()"
+    >
+      {{ t('Sign out') }}
+    </button>
+  </div>
+</dialog>
+@if (entry(); as e) {
+  <entry-editor [entry]="e" (done)="close()" />
+}
