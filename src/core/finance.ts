@@ -127,7 +127,7 @@ export function cashStatus(income: number, spent: number) {
   const percent = (net * 100) / income;
   const display = percent > 0 && percent < 1 ? '<1' : String(Math.floor(percent));
   const detail = display + '% left';
-  if (percent < 25) return { mood: 'low', label: 'Running low', detail, icon: 'circle-alert' };
-  if (percent < 55) return { mood: 'steady', label: 'On track', detail, icon: 'circle-check' };
+  if (percent < 20) return { mood: 'low', label: 'Running low', detail, icon: 'circle-alert' };
+  if (percent < 50) return { mood: 'steady', label: 'On track', detail, icon: 'circle-check' };
   return { mood: 'high', label: 'Strong month', detail, icon: 'sparkles' };
 }
