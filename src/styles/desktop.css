@@ -431,3 +431,476 @@ mat-progress-bar.mat-mdc-progress-bar {
   --mat-progress-bar-active-indicator-height: 8px;
   --mat-progress-bar-track-height: 8px;
 }
+.recent .panel-title {
+  margin-bottom: 6px;
+}
+.transaction {
+  min-height: 73px;
+}
+.transaction .date,
+.transaction small {
+  font-size: 13px;
+}
+.transaction .date {
+  min-width: 61px;
+}
+.transaction .amount {
+  min-width: 78px;
+}
+.transaction .avatar {
+  border-radius: 12px;
+}
+.repeat {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 7px;
+  color: var(--muted);
+}
+.category-cell,
+.columns {
+  display: none;
+}
+.ledger .panel-title > b {
+  font-size: 19px;
+  color: var(--primary);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.filters {
+  margin: 18px 0;
+}
+.filters input[type='search'] {
+  padding-inline-start: 40px;
+  background: white url('/icons/search.svg') no-repeat 14px center/17px;
+}
+@media (min-width: 781px) {
+  .ledger .transaction,
+  .ledger .columns {
+    display: grid;
+    grid-template-columns:
+      40px minmax(0, 2fr) minmax(0, 1.15fr) minmax(74px, 0.8fr) minmax(94px, 0.9fr)
+      18px;
+    gap: 14px;
+    padding-inline: 12px;
+  }
+  .ledger .columns {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--surface);
+    padding-block: 12px;
+    border-radius: 9px;
+  }
+  .ledger .columns span:first-child {
+    grid-column: span 2;
+  }
+  .ledger .columns button {
+    justify-content: flex-start;
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 700;
+    gap: 4px;
+  }
+  .ledger .columns {
+    align-items: center;
+    padding-block: 2px;
+  }
+  .ledger .columns button:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .ledger .columns button:last-child {
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+  .ledger .columns button ico {
+    width: 14px;
+  }
+  .ledger .columns,
+  .ledger .transaction {
+    grid-template-columns:
+      40px minmax(0, 2fr) minmax(0, 1.15fr) minmax(74px, 0.8fr) minmax(115px, 0.9fr)
+      18px;
+  }
+  .ledger .description small {
+    display: none;
+  }
+  .ledger .category-cell {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .ledger .transaction .date {
+    font-size: 14px;
+  }
+  .ledger transaction-row .transaction {
+    min-height: 66px;
+  }
+  .ledger .transaction:hover {
+    border-radius: 10px;
+  }
+  .ledger .transaction .amount {
+    min-width: 0;
+  }
+}
+.goal.complete p {
+  color: var(--primary);
+  font-weight: 750;
+}
+.goal .outline {
+  background: var(--soft);
+  color: var(--primary);
+  border: none;
+}
+.goal .outline:hover {
+  background: var(--primary);
+  color: white;
+}
+.impact {
+  padding: 12px 14px;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--deep);
+}
+.impact.excess {
+  background: #fff1e9;
+  color: #9a311e;
+}
+.impact b {
+  white-space: nowrap;
+}
+.impact span {
+  overflow-wrap: anywhere;
+}
+.track {
+  height: 5px;
+  overflow: hidden;
+  background: #162c2220;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+.track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
+.excess i {
+  background: #d85e42;
+}
+.impact small {
+  margin-top: 8px;
+}
+dialog form {
+  gap: 15px;
+}
+dialog form .foot {
+  margin-top: 0;
+}
+dialog form .foot .error:hover {
+  background: #ffede9;
+  color: var(--rust);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(100% + 40px));
+  overflow-wrap: anywhere;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.toast ico {
+  color: var(--glow);
+}
+.auth {
+  padding: 0;
+  grid-template-columns: minmax(430px, 46fr) 54fr;
+  gap: 0;
+}
+.auth-body {
+  width: min(100%, 400px);
+}
+.welcome {
+  padding: 34px 8%;
+}
+.auth-body h1 {
+  font-size: 39px;
+}
+.auth-body > p {
+  font-size: 15px;
+}
+.demo-slider {
+  appearance: none;
+  display: block;
+  height: 24px;
+  cursor: grab;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 0;
+  margin: 10px 0 5px;
+}
+.demo-slider:active {
+  cursor: grabbing;
+}
+.demo-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--primary) var(--saved), var(--line) var(--saved));
+  height: 7px;
+  border-radius: 10px;
+}
+.demo-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  margin-top: -5px;
+  box-shadow: 0 2px 8px #0003;
+}
+.demo-slider::-moz-range-progress {
+  height: 7px;
+  background: var(--primary);
+  border-radius: 8px;
+}
+.demo-slider::-moz-range-track {
+  height: 7px;
+  background: var(--line);
+  border-radius: 8px;
+}
+.demo-slider::-moz-range-thumb {
+  background: white;
+  border: 2px solid var(--primary);
+}
+@media (min-width: 1191px) {
+  :root {
+    --rail: 240px;
+  }
+  .rail {
+    padding: 32px 20px 24px;
+  }
+  nav a {
+    font-size: 15px;
+  }
+  .account b {
+    font-size: 14px;
+  }
+}
+@media (min-width: 1650px) {
+  .workspace {
+    max-width: 1810px;
+    padding-inline: calc(var(--rail) + 60px) 60px;
+  }
+}
+@media (max-height: 770px) and (min-width: 1000px) {
+  .rail {
+    padding-block: 22px 18px;
+  }
+  .rail quick-search {
+    margin-top: 24px;
+  }
+  nav {
+    margin-top: 16px;
+    gap: 3px;
+  }
+  .rail > scene-picker {
+    padding-block: 20px 8px;
+  }
+  .rail .account {
+    padding-top: 14px;
+  }
+  .workspace {
+    padding-top: 25px;
+  }
+  header {
+    margin-bottom: 22px;
+  }
+}
+@media (max-width: 1190px) {
+  .balance {
+    padding: 18px;
+  }
+  .views button {
+    padding-inline: 7px;
+  }
+  .views ico {
+    display: none;
+  }
+  .legend {
+    column-gap: 12px;
+  }
+  .legend a {
+    font-size: 12px;
+  }
+  .big {
+    font-size: 40px;
+  }
+  .totals {
+    gap: 12px;
+  }
+  .totals a,
+  .totals b {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .rail .scene-title {
+    font-size: 11px;
+  }
+}
+@media (max-width: 999px) {
+  .rail {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .rail quick-search {
+    margin: 0 6px 0 auto;
+  }
+  .rail .account {
+    margin: 0 0 0 8px;
+    padding: 0 0 0 12px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .rail > .customize {
+    display: inline-grid;
+  }
+  .rail > scene-picker {
+    display: none;
+  }
+  .rail nav {
+    margin-top: 12px;
+    gap: 3px;
+  }
+  .find {
+    height: 38px;
+  }
+  .views button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 780px) {
+  .auth {
+    padding: 0 24px;
+  }
+  .welcome {
+    padding: 24px 0;
+  }
+  .auth-body h1 {
+    font-size: 33px;
+  }
+  .balance {
+    padding: 18px;
+  }
+  .balance .ring {
+    max-height: 176px;
+  }
+  .balance finance-chart {
+    flex-basis: 140px;
+  }
+  .ring strong {
+    font-size: 19px;
+  }
+  .ring small {
+    max-width: 83px;
+  }
+  .distribution .ring {
+    height: auto;
+  }
+  .account .description {
+    display: none;
+  }
+  .transaction .amount,
+  .transaction .date {
+    min-width: 0;
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .rail {
+    padding-inline: 12px;
+  }
+  .rail .account {
+    margin-inline-start: 3px;
+    padding-inline-start: 4px;
+  }
+  .account .avatar,
+  .find kbd {
+    display: none;
+  }
+  .find {
+    padding: 0 10px;
+  }
+  .find span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rail quick-search {
+    margin-inline-end: 0;
+  }
+  .page-title h1 {
+    font-size: 26px;
+  }
+  .ledger .panel-title > b,
+  h2 {
+    font-size: 16px;
+  }
+  .big {
+    font-size: 34px;
+  }
+  .totals {
+    gap: 10px;
+  }
+  .totals a,
+  .totals b,
+  .transaction .date,
+  .transaction small {
+    font-size: 12px;
+  }
+  .totals ico {
+    width: 14px;
+  }
+  .legend a {
+    font-size: 12px;
+  }
+  .panel-title a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .rail nav a {
+    font-size: 12px;
+  }
+  .balance {
+    padding: 14px;
+  }
+  .views button {
+    height: 25px;
+    padding-inline: 5px;
+  }
+  .transaction .amount,
+  .transaction .date {
+    font-size: 12px;
+  }
+  .transaction .avatar {
+    display: none;
+  }
+  .panel-title {
+    flex-wrap: wrap;
+  }
+  .distribution .ring {
+    height: 148px;
+  }
+}
