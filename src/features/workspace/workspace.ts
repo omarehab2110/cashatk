@@ -20,6 +20,7 @@ export const pages = [
   { name: 'Income', path: 'income', icon: 'banknote' },
   { name: 'Budgets', path: 'budgets', icon: 'wallet' },
   { name: 'Goals', path: 'goals', icon: 'target' },
+  { name: 'Reports', path: 'reports', icon: 'chart-no-axes-combined' },
 ];
 @Component({
   imports: [
