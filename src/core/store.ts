@@ -14,7 +14,7 @@ interface State {
 export function message(e: unknown) {
   return (
     (e instanceof HttpErrorResponse && e.error?.message) ||
-    'Could not reach Cashatk. Try again.'
+    'Could not reach Cashatk. Check the connection and try again.'
   );
 }
 @Injectable({ providedIn: 'root' })
