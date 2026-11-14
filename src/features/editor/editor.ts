@@ -37,7 +37,7 @@ export class Editor implements AfterViewInit {
   title = '';
   goalName = '';
   form = inject(FormBuilder).nonNullable.group({
-    name: ['', [Validators.required, Validators.pattern(/.*\S.*/), Validators.maxLength(48)]],
+    name: ['', [Validators.required, Validators.pattern(/.*\S.*/), Validators.maxLength(64)]],
     amount: ['', [(control: AbstractControl) => (cents(control.value) ? null : { amount: true })]],
     category: ['', Validators.required],
     custom: ['', [Validators.required, Validators.pattern(/.*\S.*/), Validators.maxLength(32)]],
@@ -98,7 +98,7 @@ export class Editor implements AfterViewInit {
     this.goalName = target?.name ?? '';
     let day = e.day || (m === currentMonth() ? today() : m + '-01');
     if (target && day < target.day) day = target.day;
-    if (e.kind === 'expense') this.f.name.setValidators(Validators.maxLength(48));
+    if (e.kind === 'expense') this.f.name.setValidators(Validators.maxLength(64));
     this.form.patchValue({
       name: this.store.displayName(e.name),
       amount: e.amount ? moneyRaw(e.amount) : '',
