@@ -13,7 +13,7 @@ const derive = promisify(scrypt);
 const random = () => randomBytes(32).toString('hex');
 const digest = (value) => createHash('sha256').update(value).digest('hex');
 const month = z.string().regex(/^(19|20)\d\d-(0[1-9]|1[0-2])$/);
-const label = z.string().trim().min(1).max(48);
+const label = z.string().trim().min(1).max(64);
 const credentials = z.object({
   email: z.email().max(254).toLowerCase(),
   password: z.string().min(8).max(128),
@@ -21,7 +21,7 @@ const credentials = z.object({
 const entry = z
   .object({
     kind: z.enum(['expense', 'income', 'budget', 'goal', 'contribution']),
-    name: z.string().trim().max(48).default(''),
+    name: z.string().trim().max(64).default(''),
     amount: z.int().positive().max(9999999999),
     day: z.iso.date().refine((day) => month.safeParse(day.slice(0, 7)).success),
     category: z.string().trim().max(32).default(''),
