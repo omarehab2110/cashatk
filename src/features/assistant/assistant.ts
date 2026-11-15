@@ -31,6 +31,8 @@ export class Assistant {
     'Where did my money go?',
     'Check budgets',
     'Compare last month',
+    'My goals',
+    'How can I spend less?',
   ];
   question = '';
   cloud = false;
