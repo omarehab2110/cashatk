@@ -198,3 +198,121 @@ cash-app.still *::after {
 cash-app.still .postcard {
   transform: none !important;
 }
+@media (prefers-reduced-motion: reduce) {
+  .postcard {
+    transform: none !important;
+  }
+}
+@keyframes pip-arrives {
+  from {
+    transform: translateY(12px) rotate(-5deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  cash-app:not(.still) pip-art i {
+    animation: pip-arrives 410ms var(--ease-out);
+  }
+  cash-app:not(.still) .pip-button pip-art {
+    transition: transform 240ms var(--ease-out);
+  }
+  cash-app:not(.still) .pip-button:hover pip-art {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #f6f2e8;
+  color: #242820;
+  pointer-events: none;
+}
+.boot strong {
+  font:
+    550 clamp(48px, 7vw, 98px)/1 'Newsreader Variable',
+    serif;
+  letter-spacing: -0.07em;
+}
+.boot strong span {
+  display: inline-block;
+  color: #d05331;
+  transform-origin: 50% 75%;
+}
+.boot small {
+  margin-top: 12px;
+  color: #625f56;
+}
+html[lang='ar'] .boot [lang='en'],
+html[lang='en'] .boot [lang='ar'] {
+  display: none;
+}
+@keyframes pulse-dot {
+  50% {
+    transform: translateY(-0.14em) scale(1.45);
+  }
+}
+@keyframes close-circle {
+  from {
+    clip-path: circle(72vmax at center);
+  }
+  to {
+    clip-path: circle(0 at center);
+  }
+}
+@keyframes open-circle {
+  from {
+    clip-path: circle(0 at center);
+  }
+  to {
+    clip-path: circle(72vmax at center);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion) .boot span {
+    animation: pulse-dot 0.85s ease-in-out infinite;
+  }
+  ::view-transition {
+    background: var(--transition-paper, #f6f2e8);
+  }
+  ::view-transition-group(root) {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    animation: close-circle 215ms cubic-bezier(0.58, 0, 0.75, 0.45) both;
+  }
+  ::view-transition-new(root) {
+    animation: open-circle 330ms 215ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+}
+@keyframes waiting {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  cash-app:not(.still) button[aria-busy='true']::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: waiting 0.7s linear infinite;
+  }
+  button[aria-busy='true'] ico {
+    display: none;
+  }
+}
