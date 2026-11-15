@@ -500,3 +500,108 @@ mat-progress-bar.mat-mdc-progress-bar {
 [lang='ar'] .mat-mdc-checkbox {
   --mat-checkbox-label-text-font: 'IBM Plex Sans Arabic', sans-serif;
 }
+[lang='ar']
+  :is(
+    .find,
+    .scene-title,
+    .motion-switch,
+    .legend a,
+    .cash-badge,
+    .totals a,
+    .views button,
+    .panel-title a,
+    .month button:nth-child(2)
+  ) {
+  font-size: 14px;
+}
+[lang='ar'] :is(.legend b, .amount, .totals b, .summary strong, .ring strong, .date, .remainder) {
+  unicode-bidi: isolate;
+}
+[lang='ar'] .rail {
+  left: auto;
+  right: 0;
+}
+[lang='ar'] .motion-switch span {
+  direction: ltr;
+}
+[lang='ar']
+  ico:is([name='chevron-right'], [name='chevron-left'], [name='arrow-right'], [name='log-out']) {
+  scale: -1 1;
+}
+[lang='ar'] .track i {
+  transform-origin: right;
+}
+[lang='ar'] .filters input[type='search'] {
+  background-position: right 14px center;
+}
+[lang='ar'] .pip-button pip-art {
+  scale: -1 1;
+}
+[lang='ar'] .password input {
+  padding: 0 12px 0 49px;
+}
+[lang='ar'] .skip {
+  left: auto;
+  right: -10000px;
+}
+[lang='ar'] .skip:focus {
+  right: 10px;
+}
+[lang='ar'] .toolbar .ask span {
+  white-space: nowrap;
+}
+[lang='ar'] .toolbar .month {
+  white-space: nowrap;
+}
+[lang='ar'] .toolbar .primary {
+  white-space: nowrap;
+}
+[lang='ar'] .pip-result strong {
+  unicode-bidi: isolate;
+}
+[lang='ar'] .transaction .amount {
+  text-align: left;
+}
+[lang='ar'] .states small {
+  font-size: 12px;
+}
+[lang='ar'] .workspace header p {
+  font-size: 15px;
+}
+@media (max-width: 650px) {
+  [lang='ar'] .rail nav a {
+    font-size: 14px;
+  }
+  [lang='ar'] .legend a,
+  [lang='ar'] .cash-badge {
+    font-size: 12px;
+  }
+  [lang='ar'] .page-title h1 {
+    font-size: 30px;
+  }
+}
+[lang='ar'] .demo-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--primary) var(--saved), var(--line) var(--saved));
+}
+[lang='ar'] :is(.thread, .auth-body, .ledger, .account) small {
+  font-size: 14px;
+}
+[lang='ar'] .toolbar .month button:nth-child(2) {
+  font-weight: 600;
+}
+[lang='ar'] .rail nav a {
+  font-weight: 600;
+}
+[lang='ar'] .rail .find {
+  font-size: 15px;
+}
+@media (max-width: 999px) {
+  .rail quick-search {
+    margin-inline: auto 6px;
+  }
+}
+@media (max-width: 650px) {
+  .rail quick-search {
+    margin-inline-end: 0;
+  }
+}
