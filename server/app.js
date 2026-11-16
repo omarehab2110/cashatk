@@ -64,7 +64,7 @@ export function createApp(
       e.goal ?? null,
     ).lastInsertRowid;
   const fail = (res, message, status = 400) => res.status(status).json({ message });
-  const ttl = 3 * 86400000;
+  const ttl = 7 * 86400000;
   app.use(
     helmet({
       contentSecurityPolicy: {
