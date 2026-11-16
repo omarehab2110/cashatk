@@ -904,3 +904,66 @@ dialog form .foot .error:hover {
     height: 148px;
   }
 }
+@media print {
+  cash-app {
+    background: white;
+  }
+  .reports panel {
+    box-shadow: none;
+  }
+}
+.command .search-bar input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+}
+.command button:focus-visible {
+  outline-color: var(--primary);
+}
+.command .icon:hover {
+  color: var(--ink);
+  background: var(--surface-tint);
+}
+.ledger .clear {
+  align-self: center;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.ledger .clear:hover {
+  text-decoration: underline;
+}
+.ledger .columns button {
+  color: var(--muted);
+}
+.ledger .columns button[aria-label^='Sort oldest'],
+.ledger .columns button[aria-label^='Sort lowest'] {
+  color: var(--primary);
+}
+.ledger .columns .icon {
+  width: 14px;
+}
+.auth .postcard input {
+  outline-offset: 4px;
+}
+.scenic .postcard small {
+  font-size: 13px;
+}
+.rail .account b {
+  font-size: 13px;
+}
+@media (min-width: 781px) and (max-width: 1190px) {
+  .ledger .filters input[type='search'] {
+    max-width: 278px;
+  }
+  .ledger .filters select {
+    max-width: 160px;
+  }
+  .ledger .transaction,
+  .ledger .columns {
+    gap: 9px;
+  }
+}
+@media (max-width: 999px) {
+  .rail .account .description {
+    max-width: 176px;
+  }
+}
