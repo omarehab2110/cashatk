@@ -107,7 +107,7 @@ export async function deepseek(question, data, request = fetch) {
   if (payload.length > 16000) throw new Error('Summary too large');
   const response = await request('https://api.deepseek.com/chat/completions', {
     method: 'POST',
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(15000),
     headers: {
       Authorization: 'Bearer ' + process.env.DEEPSEEK_API_KEY,
       'Content-Type': 'application/json',
@@ -115,7 +115,7 @@ export async function deepseek(question, data, request = fetch) {
     body: JSON.stringify({
       model: 'deepseek-flash',
       thinking: { type: 'disabled' },
-      max_tokens: 300,
+      max_tokens: 450,
       messages: [
         {
           role: 'system',
