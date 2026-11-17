@@ -1070,3 +1070,389 @@ dialog .foot .icon {
     flex-basis: 135px;
   }
 }
+@media (max-width: 650px) {
+  .rail {
+    padding: 12px 16px;
+  }
+  .rail brand {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .account .description {
+    display: none;
+  }
+  .account .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .account {
+    gap: 14px;
+  }
+  nav a {
+    font-size: 13px;
+    flex: 1 1 30%;
+    padding: 0 4px;
+    gap: 4px;
+  }
+  nav ico {
+    width: 15px;
+    height: 15px;
+  }
+  .workspace {
+    padding-inline: 15px;
+    padding-top: 18px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  header {
+    margin-bottom: 16px;
+    gap: 13px;
+  }
+  header p {
+    font-size: 13px;
+    margin: 3px 0 0;
+  }
+  .toolbar {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .toolbar > .primary {
+    font-size: 13px;
+    gap: 5px;
+    padding: 0 11px;
+  }
+  .month {
+    padding: 1px;
+  }
+  .month .icon {
+    width: 34px;
+  }
+  .month button:nth-child(2) {
+    min-width: 107px;
+    font-size: 12px;
+  }
+  .month button:nth-child(2) ico {
+    display: none;
+  }
+  .balance,
+  panel {
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .big {
+    font-size: 37px;
+  }
+  .totals {
+    margin: 14px 0 13px;
+    gap: 12px;
+  }
+  .totals a {
+    font-size: 12px;
+  }
+  .totals b {
+    font-size: 12px;
+  }
+  .totals ico {
+    height: 15px;
+    width: 15px;
+  }
+  .transaction {
+    gap: 8px;
+  }
+  .transaction .date {
+    min-width: 40px;
+    font-size: 11px;
+  }
+  .transaction .amount {
+    font-size: 13px;
+    min-width: auto;
+  }
+  .transaction > ico {
+    display: none;
+  }
+  .transaction .avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .transaction b {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .panel-title a {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .budget-row {
+    gap: 11px;
+  }
+  .summary {
+    padding: 16px 14px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .summary > div {
+    padding: 0;
+  }
+  .summary strong {
+    font-size: 17px;
+  }
+  .reports .summary {
+    padding: 12px;
+  }
+  .filters {
+    gap: 12px;
+  }
+  .filters input[type='search'] {
+    max-width: none;
+  }
+  .filters select {
+    max-width: 100%;
+    flex: 1;
+    min-width: 145px;
+    font-size: 14px;
+  }
+  .filters .inline {
+    font-size: 12px;
+  }
+  th,
+  td,
+  thead th {
+    font-size: 12px;
+    padding: 10px 3px;
+  }
+  table {
+    table-layout: fixed;
+  }
+  dialog {
+    padding: 18px;
+  }
+  dialog .foot {
+    gap: 8px;
+  }
+  dialog .primary,
+  dialog .outline {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .month {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .toolbar > .primary {
+    flex: 1;
+  }
+  .legend {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .summary > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  .rail,
+  .toolbar button:not(:nth-child(2)),
+  .toolbar > .primary,
+  .toast,
+  .skip {
+    display: none;
+  }
+  .month {
+    border: 0;
+  }
+  .workspace {
+    margin: 0;
+    padding: 0;
+  }
+  panel {
+    break-inside: avoid;
+  }
+  body {
+    print-color-adjust: exact;
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.attention {
+  display: none;
+}
+.legend a {
+  min-width: 0;
+}
+.legend b {
+  min-width: 0;
+}
+.between > * {
+  min-width: 0;
+}
+.distribution {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.ring > div {
+  z-index: 0;
+}
+.ring finance-chart:hover {
+  z-index: 1;
+}
+@media (max-width: 999px) {
+}
+@media (max-width: 780px) {
+  .attention {
+    display: flex;
+    padding: 13px 15px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    background: #fff0eb;
+    color: #94351e;
+    font-size: 13px;
+  }
+  .attention ico:last-child {
+    margin-inline-start: auto;
+  }
+  .attention span {
+    overflow-wrap: anywhere;
+  }
+  .dashboard .breakdown .panel-title {
+    margin-bottom: 13px;
+  }
+  .distribution {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .distribution .ring {
+    flex: 0 0 42%;
+    width: 42%;
+    height: auto;
+    aspect-ratio: 1;
+    max-width: 175px;
+    margin: 0;
+  }
+  .distribution .ring finance-chart {
+    position: absolute;
+    inset: 0;
+  }
+  .distribution .legend {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  .distribution .legend a {
+    min-height: 31px;
+    font-size: 12px;
+  }
+  .ring strong {
+    font-size: 18px;
+    max-width: 90px;
+  }
+  .ring small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .distribution {
+    flex-direction: column;
+  }
+  .distribution .ring {
+    width: 148px;
+    flex-basis: auto;
+  }
+  .distribution .legend {
+    width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .balance finance-chart {
+    flex-basis: 115px;
+    height: 115px;
+  }
+  .balance {
+    padding: 14px 18px;
+  }
+  .totals {
+    margin: 11px 0;
+  }
+  .distribution .legend a {
+    min-height: 28px;
+  }
+  .attention {
+    padding-block: 10px;
+  }
+  .dashboard {
+    gap: 13px;
+  }
+}
+@media print {
+  :root,
+  body {
+    background: white;
+    font-size: 13px;
+  }
+  .workspace header {
+    margin-bottom: 15px;
+  }
+  .workspace h1::before {
+    content: 'Cashatk · ';
+    color: var(--primary);
+  }
+  .reports {
+    display: block;
+  }
+  .reports panel {
+    margin-bottom: 13px;
+    padding: 14px 18px;
+    border-radius: 12px;
+  }
+  .reports .panel-title,
+  .reports p {
+    margin: 0 0 8px;
+  }
+  .reports .summary {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .reports .summary strong {
+    font-size: 20px;
+  }
+  .reports td,
+  .reports th {
+    padding: 8px 4px;
+  }
+  .reports .limit {
+    padding-block: 3px;
+  }
+}
