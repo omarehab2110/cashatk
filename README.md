@@ -36,3 +36,15 @@ The three palettes are Folio, Blueprint and Botanical. The opening screen follow
 
 - Press Ctrl+K or ⌘ K to find a page, action or transaction. Click a date or amount heading to sort. Choose a scene in the sidebar and turn animations off if desired. The browser’s reduced motion preference takes priority.
 - Click Pip or the status under the balance to try hypothetical spending. The preview has no save action. At least 50% of income left shows Strong, 20% to under 50% shows On track, 0% to under 20% shows Running low. Negative net shows a shortfall. No income and no spending produces a neutral state. These are display choices independent of individual category limits.
+
+## Ask Pip
+
+Click **Ask Pip** on any finance page. Each question uses the selected month. Local mode uses deterministic rules and needs no external API. Try **Check budgets** or **Compare last month**. It cannot change records. The thread resets when you switch months or leave the page.
+
+To enable [DeepSeek Flash](https://api-docs.deepseek.com/) locally, create a private .env file using .env.example as a guide. Set DEEPSEEK_API_KEY to a fresh key there and restart the Node server. Keep this file outside version control. Refresh or sign in again to see the **Use DeepSeek Flash** checkbox. The public HTTP demo should stay in local mode. If enabled on a public server, anyone who can open a preview or register could spend API credits. Requests are limited to 12 per minute per IP.
+
+Cloud mode is off by default. When selected, the server sends the question, month, totals including recurring expenses, previous month totals, category names with expenses and limits, and goal names with progress to DeepSeek. Avoid personal details in these fields. The server omits account identifiers and individual transaction descriptions. It sends each question independently. Check generated answers against Reports. If a cloud request fails or times out, the interface labels the local fallback. No conversation is saved to SQLite.
+
+## Calculation rules
+
+Store amounts in integer piastres. Entries must be positive, have at most two decimal places and be below EGP 100 million. Correct a refund by editing or removing the original entry. Dates use the calendar day entered, including future dates. A future record counts in its selected month. Net equals income minus expenses, even when negative. No balances roll over. Category variance equals limit minus spending. Negative variance is shown as an amount over budget. Each goal shows the cumulative contributions through the selected month divided by its target, rounded down to a whole percent. Contributions beyond the target are rejected. The month is a local preference per account. Financial records and sessions live on the server. Refresh after changing data in another browser.
