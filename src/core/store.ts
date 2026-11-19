@@ -44,6 +44,7 @@ export class Store {
   select(m: string) {
     if (!/^(19|20)\d\d-(0[1-9]|1[0-2])$/.test(m)) return;
     this.selected.next(m);
+    localStorage.setItem('month-' + this.state()?.user.id, m);
   }
   async load() {
     const data = await firstValueFrom(this.http.get<State | null>('/api/session'));
