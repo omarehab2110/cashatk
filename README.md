@@ -48,3 +48,39 @@ Cloud mode is off by default. When selected, the server sends the question, mont
 ## Calculation rules
 
 Store amounts in integer piastres. Entries must be positive, have at most two decimal places and be below EGP 100 million. Correct a refund by editing or removing the original entry. Dates use the calendar day entered, including future dates. A future record counts in its selected month. Net equals income minus expenses, even when negative. No balances roll over. Category variance equals limit minus spending. Negative variance is shown as an amount over budget. Each goal shows the cumulative contributions through the selected month divided by its target, rounded down to a whole percent. Contributions beyond the target are rejected. The month is a local preference per account. Financial records and sessions live on the server. Refresh after changing data in another browser.
+
+## Verification
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+If Chromium is already installed, set CHROMIUM_PATH to its executable to skip the Playwright download. Browser tests start an isolated in-memory server on port 4262. The API integration test restarts a temporary file-backed database. The tests cover the expense lifecycle, goal math, dates, validation, write failures, screen sizes, automated accessibility rules and seperate account ownership.
+
+## Code map
+
+| Location | Responsibility |
+| --- | --- |
+| src/main.ts | Standalone app, routes, authentication guard |
+| src/core/store.ts | Shared month observable, typed HTTP calls and server-confirmed updates |
+| src/core/finance.ts | Integer amounts and monthly aggregates |
+| src/core/transition.ts | Circular transitions, loading and motion preferences |
+| src/core/i18n/ | Language selection, text direction, Arabic labels and preview names |
+| src/features/auth/ | Account forms and sample preview |
+| src/features/workspace/ | Shared month navigation, filters, budgets, goals and ledger views |
+| src/features/dashboard/, src/features/reports/ | Interactive overview and printable summaries |
+| src/features/assistant/, server/assistant.js | Questions, local answers and optional DeepSeek requests |
+| src/features/editor/ | Validated financial entry dialog and confirmations |
+| src/features/pip/, src/features/appearance/ | Spending simulator, scenes, reduced motion and goal celebrations |
+| src/features/search/ | Keyboard navigation and transaction lookup |
+| src/shared/ | Reusable rows, panels, icons and Chart.js lifecycle |
+| src/styles/ | Base styles, desktop layout, palettes, motion and Pip styles |
+| server/arabic-answers.js | Arabic local replies using the selected month |
+| server/app.js | SQLite schema, salted scrypt passwords, session cookies, ownership and CRUD |
+| server/sample.js | Isolated preview entries |
+| test/ | Node integration and calculations, browser flows and axe checks |
