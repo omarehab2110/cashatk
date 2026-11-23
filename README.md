@@ -60,7 +60,7 @@ npx playwright install chromium
 npm run e2e
 ```
 
-If Chromium is already installed, set CHROMIUM_PATH to its executable to skip the Playwright download. Browser tests start an isolated in-memory server on port 4262. The API integration test restarts a temporary file-backed database. The tests cover the expense lifecycle, goal math, dates, validation, write failures, screen sizes, automated accessibility rules and seperate account ownership.
+If Chromium is already installed, set CHROMIUM_PATH to its executable to skip the Playwright download. Browser tests start an isolated in-memory server on port 4262. The API integration test restarts a temporary file-backed database. The tests cover the expense lifecycle, goal math, dates, validation, write failures, screen sizes, automated accessibility rules and separate account ownership.
 
 ## Code map
 
