@@ -187,7 +187,7 @@ export function createApp(
   );
   const questions = rateLimit({
     windowMs: 60000,
-    limit: 20,
+    limit: 12,
     message: { message: 'Please wait a minute before asking again.' },
   });
   app.post('/api/assistant', questions, async (req, res) => {
