@@ -140,7 +140,7 @@ export class QuickSearch {
             .toLowerCase()
             .includes(term),
       )
-      .slice(0, 20)
+      .slice(0, 30)
       .map((row) => ({
         name: row.name,
         icon: categoryIcon(row.category),
