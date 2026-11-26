@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { createApp } from './app.js';
 
 mkdirSync('data', { recursive: true });
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || 4200);
 const host = process.env.CASHATK_HOST || '127.0.0.1';
 const server = createApp(process.env.DB_FILE || 'data/cashatk.sqlite').listen(port, host);
 
