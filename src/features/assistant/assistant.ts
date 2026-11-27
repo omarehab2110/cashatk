@@ -53,7 +53,7 @@ export class Assistant {
     if (!question || this.pending()) return;
     this.pending.set(true);
     this.question = '';
-    const history = this.messages().slice(-9);
+    const history = this.messages().slice(-19);
     this.messages.set([...history, { question }]);
     this.scroll();
     let reply: Reply;
