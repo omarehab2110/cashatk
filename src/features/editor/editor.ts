@@ -153,7 +153,7 @@ export class Editor implements AfterViewInit {
       this.categories.find((c) => c.toLowerCase() === entered.toLowerCase() || t(c) === entered) ??
       entered;
     if (category === '__new__') {
-      this.error.set('Category already exists.');
+      this.error.set('Choose a different category name.');
       return;
     }
     const name =
