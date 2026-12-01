@@ -51,7 +51,7 @@ export class Auth {
     ],
     password: [
       '',
-      [Validators.required, Validators.minLength(this.register ? 6 : 1), Validators.maxLength(128)],
+      [Validators.required, Validators.minLength(this.register ? 8 : 1), Validators.maxLength(128)],
     ],
   });
   f = this.form.controls;
