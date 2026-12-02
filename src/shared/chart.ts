@@ -166,7 +166,7 @@ export class FinanceChart implements OnDestroy {
           scales: {
             x: {
               grid: { display: false },
-              ticks: { font, color: '#514f49', maxRotation: 0, maxTicksLimit: 4 },
+              ticks: { font, color: '#514f49', maxRotation: 0, maxTicksLimit: 6 },
             },
             y: {
               border: { display: false, dash: [4, 5] },
