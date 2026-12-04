@@ -1,0 +1,3 @@
+*.fig binary
+figma/plugin/ui.html -diff linguist-generated=true
+figma/licenses/* -diff linguist-vendored=true
