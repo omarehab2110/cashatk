@@ -4,7 +4,7 @@ import { monthly, money, shift, sum } from '../src/core/finance.ts';
 
 export const questionSchema = z
   .object({
-    question: z.string().trim().min(1).max(300),
+    question: z.string().trim().min(1).max(500),
     month: z.string().regex(/^(19|20)\d\d-(0[1-9]|1[0-2])$/),
     cloud: z.boolean().default(false),
     language: z.enum(['en', 'ar']).optional(),
