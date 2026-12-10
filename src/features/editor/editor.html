@@ -68,7 +68,7 @@
           placeholder="0.00"
       /></label>
       @if (f.amount.invalid && f.amount.touched) {
-        <small class="error">{{ t('Enter 0.01 to 99,999,999.99 with up to 2 decimals.') }}</small>
+        <small class="error">{{ t('Enter 0.01 to 99,999,999.99 with up to two decimals.') }}</small>
       }
       @if (entry.kind === 'expense') {
         <label>
