@@ -1452,6 +1452,10 @@ dialog .foot .icon {
   .reports th {
     padding: 8px 4px;
   }
+  .reports tr,
+  .reports .limit {
+    break-inside: avoid;
+  }
   .reports .limit {
     padding-block: 3px;
   }
