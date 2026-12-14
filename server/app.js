@@ -257,7 +257,7 @@ export function createApp(
     if (err instanceof z.ZodError || err.status === 400)
       return fail(res, 'Check the fields and try again.');
     if (err.message.includes('UNIQUE constraint'))
-      return fail(res, 'Already exists.', 409);
+      return fail(res, 'Already exists. Edit the existing record instead.', 409);
     console.error(err.message);
     return fail(res, 'Something went wrong. Please try again.', 500);
   });
