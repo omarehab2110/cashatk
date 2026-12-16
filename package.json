@@ -1,7 +1,7 @@
 {
   "name": "cashatk",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -41,9 +41,11 @@
     "@angular/cli": "20.3.43",
     "@angular/compiler-cli": "20.3.36",
     "@axe-core/playwright": "^4.10.2",
+    "@phosphor-icons/core": "^2.1.1",
     "@playwright/test": "^1.60.0",
     "@types/canvas-confetti": "^1.9.0",
     "eslint": "^9.39.0",
+    "lucide-static": "^1.94.0",
     "prettier": "^3.6.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.44.0"
