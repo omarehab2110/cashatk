@@ -2,6 +2,10 @@
 
 A personal budget tracker for one currency, Egyptian pounds (EGP). The Angular client and Express API run together on a local server. Node's built-in SQLite driver stores accounts and entries on disk.
 
+## Figma prototype
+
+Import [Cashatk.fig](figma/Cashatk.fig) into Figma to explore the linked screens. For working forms and calculations, open [the offline demo](figma/plugin/ui.html) locally or follow the [Figma plugin guide](figma/README.md).
+
 ## Run locally
 
 Use Node.js 22.18 or later in the 22.x series and npm. Tested with Node.js 22.24.0. This release prints an experimental SQLite warning.
@@ -84,3 +88,9 @@ If Chromium is already installed, set CHROMIUM_PATH to its executable to skip th
 | server/app.js | SQLite schema, salted scrypt passwords, session cookies, ownership and CRUD |
 | server/sample.js | Isolated preview entries |
 | test/ | Node integration and calculations, browser flows and axe checks |
+
+## Design references and credits
+
+The interface uses [Angular Material](https://material.angular.dev/), [Chart.js](https://www.chartjs.org/), [Manrope](https://fontsource.org/fonts/manrope), [Phosphor Duotone](https://github.com/phosphor-icons/core), [Lucide](https://lucide.dev/) and [canvas-confetti](https://github.com/catdad/canvas-confetti). The favicon adapts Lucide Layers. Icon and font licenses are in public. The four illustrated otter poses were generated with Imagegen. [Newsreader](https://fontsource.org/fonts/newsreader) and [IBM Plex Sans Arabic](https://fontsource.org/fonts/ibm-plex-sans-arabic) are bundled locally. Visual and layout references include [Awwwards minimalist websites](https://www.awwwards.com/websites/minimalist/) and [W3C directionality guidance](https://www.w3.org/International/questions/qa-html-dir). Motion design references include [Animate](https://github.com/emilkowalski/skill/tree/main/skills/animate) and [Choreograph](https://github.com/emilkowalski/skill/tree/main/skills/choreograph).
+
+Interaction references include [Monzo Trends](https://monzo.com/help/budgeting-overdrafts-savings/trends-spending-and-balance-web), [Actual Budget's manual transactions](https://actualbudget.org/docs/transactions/importing/) and [YNAB targets](https://support.ynab.com/how-to-use-targets-rk5kkI9ks). The design review used [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) and [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines).
