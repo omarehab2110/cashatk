@@ -81,7 +81,6 @@ export function createApp(
     '/api',
     (req, res, next) => {
       res.set('Cache-Control', 'no-store');
-      console.log(req.method, req.path);
       if (
         req.method !== 'GET' &&
         (!req.is('application/json') || req.get('sec-fetch-site') === 'cross-site')
